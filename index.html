@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ai Planet Explore</title>
+
+  <!-- fontawesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="assets/css/main.css">
+
+  <link rel="icon" type="image/png" href="assets/media/saturn.png">
+</head>
+
+<body>
+
+  <!-- Loading Screen -->
+  <div id="loading">
+    <video autoplay muted loop playsinline>
+      <source src="assets/media/loader.webm" type="video/webm">
+    </video>
+    <h2 id="welcome">Welcome</h2>
+  </div>
+
+  <!-- Upload Loading Screen -->
+  <div id="upload-loading" class="hidden">
+    <!-- <video autoplay muted loop playsinline class="loader">
+      <source src="assets/media/Satellite.webm" type="video/webm">
+    </video> -->
+    <img src="assets/media/Satellite.gif" alt="Loading" class="loader">
+    <span>Loading your data...</span>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar custom-navbar">
+    <div class="container-fluid d-flex justify-content-between align-item-center">
+      <a class="navbar-brand d-flex align-item-center" href="#">
+        <img src="assets/media/saturn.png" alt="Logo" width="40" height="40" class="brand-logo me-2">
+        <span> Ai Planet Explore </span>
+      </a>
+      <a href="#"><i class="fa-solid fa-circle-exclamation nav-icon"></i></a>
+    </div>
+  </nav>
+
+  <!-- Main App -->
+  <div id="app" class="app-hidden">
+    <h1 id="app-title">Ai Planet Explore</h1>
+
+    <div class="toggle-buttons mt-2 mb-3">
+      <button id="toggleCsv" class="btn btn-primary active">Upload CSV</button>
+      <button id="togglesingle" class="btn btn-outline-primary">Single Data</button>
+    </div>
+
+    <div class="upload-csv-section" id="uploadCsv">
+      <input type="file" id="csvFileInput" accept=".csv" style="display: none;">
+      <div class="upload-csv-innerbox">
+        <img src="assets/media/upload.png" alt="Upload CSV">
+        <br>
+        <span>Upload a dataset with planetary observations (CSV). Explore charts, statistics, or run a simple
+          prediction.</span>
+      </div>
+    </div>
+
+    <div id="Singleupload" class="upload-SingleData-section hidden">
+      <div class="single-upload-innerbox">
+        <img src="assets/media/single upload.png" alt="Singel Upload">
+        <br>
+        <span>Visualize a single planet/record with a radar or bar chart. Paste a CSV row or provide manual
+          values.</span>
+      </div>
+    </div>
+    <div class="dropdowndiv hidden" id="drdodiv">
+      <div class="btn-group mt-3">
+        <button type="button" class="btn btn-secondary dropdown-toggle" data-bs-toggle="dropdown"
+          data-bs-display="static" aria-expanded="false">
+          Chose Action
+        </button>
+        <ul class="dropdown-menu dropdown-menu-lg-end">
+          <li><button class="dropdown-item" type="button">Chart Drawing</button></li>
+          <li><button class="dropdown-item" type="button">Numerical / Statistical info</button></li>
+          <li><button class="dropdown-item" type="button">Prediction (placeholder)</button></li>
+        </ul>
+      </div>
+      <span>Chart Parameters</span>
+      <div class="dropdown-group">
+        <div class="btn-group">
+          <button type="button" class="btn btn-secondary dropdown-toggle" data-bs-toggle="dropdown"
+            aria-expanded="false">
+            Parameters 1
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><button class="dropdown-item" type="button">Option1</button></li>
+            <li><button class="dropdown-item" type="button">Option2</button></li>
+          </ul>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn btn-secondary dropdown-toggle" data-bs-toggle="dropdown"
+            aria-expanded="false">
+            Parameters 2
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><button class="dropdown-item" type="button">Option1</button></li>
+            <li><button class="dropdown-item" type="button">Option2</button></li>
+          </ul>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn btn-secondary dropdown-toggle" data-bs-toggle="dropdown"
+            aria-expanded="false">
+            Parameters 3
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><button class="dropdown-item" type="button">Option1</button></li>
+            <li><button class="dropdown-item" type="button">Option2</button></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div id="table-section" class="hidden">
+      <table class="table table-dark table-bordered">
+        <thead>
+          <tr>
+            <th>Planet Name</th>
+            <th>Distance (AU)</th>
+            <th>Mass (Earths)</th>
+            <th>Radius (km)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Kepler-22b</td>
+            <td>0.85</td>
+            <td>36</td>
+            <td>15000</td>
+          </tr>
+          <tr>
+            <td>TRAPPIST-1e</td>
+            <td>0.028</td>
+            <td>0.77</td>
+            <td>5700</td>
+          </tr>
+          <tr>
+            <td>HD 209458 b</td>
+            <td>0.047</td>
+            <td>220</td>
+            <td>87000</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="content"></div>
+  </div>
+
+  <!-- Main JS -->
+  <script src="assets/js/main.js"></script>
+
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
+</body>
+
+</html>

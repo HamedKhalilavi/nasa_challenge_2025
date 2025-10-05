@@ -1,0 +1,417 @@
+@font-face {
+    font-family: peachy-rebels;
+    src: url(../fonts/Peachy\ Rebels.ttf);
+    src: url(../fonts/Peachy\ Rebels.otf);
+}
+
+@font-face {
+    font-family: Asgrike;
+    src: url(../fonts/Asgrike.otf);
+}
+
+/* Reset */
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body,
+html {
+    height: 100%;
+    margin: 0;
+    background: #000000;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* Loading Screen */
+#loading {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background: #000000;
+    z-index: 1000;
+    transition: opacity 1s ease;
+}
+
+#loading.fade-out {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* video fade transition */
+#loading video {
+    width: 30vw;
+    max-width: 250px;
+    height: auto;
+    opacity: 1;
+    transition: opacity 0.8s ease;
+}
+
+/* Welcome text */
+#welcome {
+    position: absolute;
+    margin-top: 20px;
+    font-family: peachy-rebels;
+    font-size: clamp(2.2rem, 6vw, 6rem);
+    /* responsive */
+    opacity: 0;
+    transition: opacity 0.8s ease, transform 0.6s cubic-bezier(.2, .9, .2, 1);
+    transform: translateY(6px) scale(0.98);
+    text-align: center;
+    pointer-events: none;
+}
+
+/* visible */
+#welcome.app-show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* hide entire app */
+.app-hidden {
+    display: none;
+}
+
+/* App Content */
+#app {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    /* justify-content: center; */
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+    animation: fadeIn 0.7s ease;
+    background-color: #232323;
+}
+
+#app-title {
+    font-size: 3rem;
+    margin-bottom: 2.5rem;
+    font-family: Asgrike;
+    color: rgb(255, 255, 255);
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.8), 0 0 20px rgba(128, 0, 255, 0.5);
+}
+
+.navbar {
+    background-color: rgb(52, 52, 52) !important;
+    font-family: Asgrike !important;
+    padding: 0.7rem 1.5rem;
+}
+
+.navbar-brand {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: white !important;
+    letter-spacing: 1px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    transition: color 0.3S ease;
+}
+
+.navbar-brand span {
+    line-height: 1;
+    position: relative;
+    top: 2px;
+}
+
+.brand-logo {
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+.navbar-brand:hover {
+    color: #0073ff !important;
+}
+
+.nav-icon {
+    color: white;
+    font-size: 1.8rem;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.nav-icon:hover {
+    color: #0073ff;
+}
+
+.upload-csv-section {
+    display: flex;
+    width: 650px;
+    height: 250px;
+    border: 4px dotted #626262;
+    background: #181818;
+    border-radius: 15px;
+    display: inline-block;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.3 ease;
+}
+
+.upload-csv-section:hover {
+    background-color: #2a2a2a;
+}
+
+.upload-csv-innerbox {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    margin-top: 32px;
+}
+
+.upload-csv-innerbox span {
+    color: #898989;
+    font-size: 0.8rem;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.upload-SingleData-section {
+    display: flex;
+    width: 650px;
+    height: 250px;
+    border: 4px dotted #626262;
+    background: #181818;
+    border-radius: 15px;
+    display: inline-block;
+    justify-content: center;
+    align-items: center;
+}
+
+.single-upload-innerbox {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    margin-top: 32px;
+}
+
+.single-upload-innerbox span {
+    color: #898989;
+    font-size: 0.8rem;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.toggle-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.toggle-buttons .btn {
+    min-width: 100px;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+}
+
+.toggle-buttons .btn.active {
+    background-color: #0073ff;
+    color: white;
+}
+
+.dropdowndiv {
+    display: flex;
+    flex-direction: column;
+    width: 520px;
+    height: auto;
+    margin-top: 24px;
+}
+
+.dropdowndiv span {
+    margin-top: 10px;
+    text-align: left;
+}
+
+.dropdown-group {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 10px;
+    width: 520px;
+    margin-top: 10px;
+}
+
+.dropdown-group .btn-group {
+    flex: 1;
+    max-width: 167px;
+}
+
+.dropdown-group .dropdown-toggle {
+    width: 100%;
+    text-align: left;
+}
+
+.dropdown-group .dropdown-menu {
+    width: 167px;
+    background-color: #181818;
+    border: 1px solid #626262;
+}
+
+.dropdown-toggle {
+    width: 520px;
+}
+
+.dropdown-menu {
+    width: 520px;
+    background-color: #181818;
+    border: 1px solid #626262;
+}
+
+.dropdown-item {
+    width: 100%;
+    text-align: left;
+    color: white;
+}
+
+#upload-loading {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: #000000;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+#upload-loading.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+#upload-loading .loader {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+}
+
+#upload-loading span {
+    margin-top: 20px;
+    color: white;
+    font-size: 1.2rem;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* حذف انیمیشن اسپینر قبلی */
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* بقیه استایل‌ها (مثل .dropdowndiv, .table-section, و غیره) بدون تغییر */
+
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* responsive */
+@media screen and (max-width: 768px) {
+    #welcome {
+        font-size: clamp(4rem, 6vw, 6rem);
+    }
+
+    #app-title {
+        font-size: 2rem;
+    }
+
+    .custom-navbar {
+        padding: 0.5rem 1rem;
+    }
+
+    .brand-logo {
+        width: 28px;
+        height: 28px;
+    }
+
+    .navbar-brand {
+        font-size: 1.1rem;
+    }
+
+    .nav-icon {
+        font-size: 1.4rem;
+    }
+
+    .upload-csv-section {
+        width: 350px;
+        height: 200px;
+    }
+
+    .upload-csv-innerbox {
+        margin-top: auto;
+    }
+
+    .upload-SingleData-section {
+        width: 350px;
+        height: 200px;
+    }
+
+    .single-upload-innerbox {
+        margin-top: auto;
+    }
+
+    .dropdown-toggle {
+        width: 350px;
+    }
+
+    .dropdown-menu {
+        width: 350px;
+    }
+
+    .dropdowndiv {
+        width: 350px;
+    }
+
+    .dropdown-group {
+        width: 350px;
+        gap: 10px;
+    }
+
+    .dropdown-group .btn-group {
+        max-width: 110px;
+    }
+
+    .dropdown-group .dropdown-toggle {
+        width: 100%;
+        font-size: 0.8rem;
+    }
+
+    .dropdown-group .dropdown-menu {
+        width: 110px;
+    }
+
+    .dropdown-group .dropdown-item {
+        font-size: 0.75rem;
+    }
+
+}
